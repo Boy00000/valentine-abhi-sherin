@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Abhi ❤️ Sherin</title>
+<style>
+body{
+margin:0;
+height:100vh;
+background:linear-gradient(to right,#ff758c,#ff7eb3);
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial,sans-serif;
+overflow:hidden;
+}
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 15px 30px rgba(0,0,0,.3);
+z-index:2;
+}
+h1{color:#ff4d6d;}
+button{
+background:#ff4d6d;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:25px;
+font-size:16px;
+margin-top:10px;
+}
+.heart{
+position:fixed;
+top:-10px;
+font-size:24px;
+animation:fall linear forwards;
+}
+@keyframes fall{
+to{transform:translateY(110vh);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>Abhi ❤️ Sherin</h1>
+<p id="msg">You are my forever 💕</p>
+<button onclick="change()">Click me 💖</button>
+</div>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/23/audio_4c7a5e5fa7.mp3">
+</audio>
+
+<script>
+function change(){
+const msgs=[
+"I choose you every day ❤️",
+"Forever starts with us 💍",
+"My heart is yours 💖",
+"You are my everything 💕"
+];
+document.getElementById("msg").innerText=
+msgs[Math.floor(Math.random()*msgs.length)];
+}
+setInterval(()=>{
+const h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
